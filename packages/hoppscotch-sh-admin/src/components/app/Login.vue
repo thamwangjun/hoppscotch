@@ -215,11 +215,7 @@ async function signInWithOidc() {
     await auth.signInUserWithOidc();
   } catch (e) {
     console.error(e);
-    /*
-    A auth/account-exists-with-different-credential Firebase error wont happen between Google and any other providers
-    Seems Google account overwrites accounts of other providers https://github.com/firebase/firebase-android-sdk/issues/25
-    */
-    toast.error(`Failed to sign in with GitHub`);
+    toast.error(`Failed to sign in with OIDC`);
   }
 
   signingInWithOidc.value = false;
